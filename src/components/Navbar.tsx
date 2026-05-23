@@ -13,14 +13,8 @@ const recrutementLinks = [
 
 const dropdownVariants = {
   hidden: { opacity: 0, y: -8, scale: 0.97 },
-  show: {
-    opacity: 1, y: 0, scale: 1,
-    transition: { duration: 0.22, ease: EASE_EXPO },
-  },
-  exit: {
-    opacity: 0, y: -6, scale: 0.97,
-    transition: { duration: 0.15, ease: 'easeIn' },
-  },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: EASE_EXPO } },
+  exit: { opacity: 0, y: -6, scale: 0.97, transition: { duration: 0.15, ease: 'easeIn' } },
 };
 
 const itemVariants = {
@@ -57,34 +51,26 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 overflow-visible transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100'
-          : 'bg-transparent'
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100'
+          : 'bg-white/80 backdrop-blur-sm'
       }`}
     >
-      {!scrolled && <div className="absolute top-0 inset-x-0 h-[2px] bg-gold" />}
-
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between h-16">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center group">
-            <div className={`rounded-2xl transition-all duration-300 ${
-              !scrolled
-                ? 'bg-white/96 px-5 py-3 shadow-lg translate-y-3'
-                : 'px-1 py-0.5'
-            }`}>
-              <img
-                src="https://wise-associates.fr/wp-content/uploads/2022/04/wise-logo01-01.png"
-                alt="Wise Associates"
-                className={`w-auto transition-all duration-300 ${!scrolled ? 'h-11' : 'h-8'}`}
-              />
-            </div>
+          <Link to="/" className="flex items-center shrink-0">
+            <img
+              src="https://wise-associates.fr/wp-content/uploads/2022/04/wise-logo01-01.png"
+              alt="Wise Associates"
+              className="h-8 w-auto"
+            />
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-0.5">
 
             {/* Nos expertises */}
             <div
@@ -94,14 +80,14 @@ export default function Navbar() {
             >
               <a
                 href="/#expertises"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 hover:text-gold ${
-                  scrolled ? 'text-navy-600' : 'text-white/80'
-                } ${activeDropdown === 'expertises' ? (scrolled ? 'bg-gray-50' : 'bg-white/8') : ''}`}
+                className={`flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 text-navy-600/70 hover:text-navy-600 hover:bg-gray-50 ${
+                  activeDropdown === 'expertises' ? 'bg-gray-50 text-navy-600' : ''
+                }`}
               >
                 Nos expertises
                 <ChevronDown
                   size={13}
-                  className={`transition-transform duration-200 ${activeDropdown === 'expertises' ? 'rotate-180' : ''}`}
+                  className={`text-navy-600/40 transition-transform duration-200 ${activeDropdown === 'expertises' ? 'rotate-180' : ''}`}
                 />
               </a>
 
@@ -118,7 +104,7 @@ export default function Navbar() {
                   >
                     <div className="p-2">
                       <div className="px-3 py-2 mb-1">
-                        <span className="text-gold text-[10px] font-semibold tracking-[0.18em] uppercase">
+                        <span className="text-gold text-[10px] font-bold tracking-[0.18em] uppercase">
                           Expertises
                         </span>
                       </div>
@@ -131,7 +117,7 @@ export default function Navbar() {
                                 to={`/expertises/${exp.slug}`}
                                 className="group flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#F5F6FA] transition-colors duration-150"
                               >
-                                <div className="w-8 h-8 rounded-lg bg-navy-600/6 flex items-center justify-center shrink-0 group-hover:bg-navy-600 transition-colors duration-200">
+                                <div className="w-8 h-8 rounded-xl bg-navy-600/6 flex items-center justify-center shrink-0 group-hover:bg-navy-600 transition-colors duration-200">
                                   <Icon size={15} className="text-navy-600 group-hover:text-gold transition-colors duration-200" />
                                 </div>
                                 <div className="flex-1 min-w-0">
@@ -145,10 +131,7 @@ export default function Navbar() {
                         })}
                       </motion.div>
                       <div className="mt-2 pt-2 border-t border-gray-100 px-3 pb-1">
-                        <a
-                          href="/#expertises"
-                          className="text-xs text-gold font-semibold hover:text-navy-600 transition-colors"
-                        >
+                        <a href="/#expertises" className="text-xs text-gold font-semibold hover:text-navy-600 transition-colors">
                           Voir toutes nos expertises →
                         </a>
                       </div>
@@ -166,14 +149,14 @@ export default function Navbar() {
             >
               <Link
                 to="/recrutement"
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 hover:text-gold ${
-                  scrolled ? 'text-navy-600' : 'text-white/80'
-                } ${activeDropdown === 'recrutement' ? (scrolled ? 'bg-gray-50' : 'bg-white/8') : ''}`}
+                className={`flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 text-navy-600/70 hover:text-navy-600 hover:bg-gray-50 ${
+                  activeDropdown === 'recrutement' ? 'bg-gray-50 text-navy-600' : ''
+                }`}
               >
                 Recrutement
                 <ChevronDown
                   size={13}
-                  className={`transition-transform duration-200 ${activeDropdown === 'recrutement' ? 'rotate-180' : ''}`}
+                  className={`text-navy-600/40 transition-transform duration-200 ${activeDropdown === 'recrutement' ? 'rotate-180' : ''}`}
                 />
               </Link>
 
@@ -190,7 +173,7 @@ export default function Navbar() {
                   >
                     <div className="p-2">
                       <div className="px-3 py-2 mb-1">
-                        <span className="text-gold text-[10px] font-semibold tracking-[0.18em] uppercase">
+                        <span className="text-gold text-[10px] font-bold tracking-[0.18em] uppercase">
                           Recrutement
                         </span>
                       </div>
@@ -213,7 +196,6 @@ export default function Navbar() {
               </AnimatePresence>
             </div>
 
-            {/* Simple links */}
             {[
               { label: 'Publications', href: '/#publications' },
               { label: 'Contact', href: '/#contact' },
@@ -221,9 +203,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 hover:text-gold ${
-                  scrolled ? 'text-navy-600' : 'text-white/80'
-                }`}
+                className="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 text-navy-600/70 hover:text-navy-600 hover:bg-gray-50"
               >
                 {link.label}
               </a>
@@ -234,15 +214,13 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-2">
             <Link
               to="/portal"
-              className={`inline-flex items-center px-4 py-2.5 rounded-lg text-sm font-semibold border transition-colors duration-200 ${
-                scrolled ? 'border-navy-600/20 text-navy-600 hover:bg-navy-600 hover:text-white hover:border-navy-600' : 'border-white/25 text-white hover:bg-white/10'
-              }`}
+              className="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold border border-navy-600/20 text-navy-600 hover:bg-navy-600 hover:text-white hover:border-navy-600 transition-all duration-200"
             >
               Espace client
             </Link>
             <a
               href="/#contact"
-              className="inline-flex items-center px-5 py-2.5 rounded-lg bg-gold text-navy-600 text-sm font-bold hover:bg-gold-400 transition-colors duration-200"
+              className="inline-flex items-center px-5 py-2 rounded-full bg-gold text-navy-600 text-sm font-bold hover:bg-gold-400 transition-colors duration-200 shadow-sm shadow-gold/30"
             >
               Nous contacter
             </a>
@@ -250,9 +228,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className={`md:hidden p-2 rounded-lg transition-colors ${
-              scrolled ? 'text-navy-600' : 'text-white'
-            }`}
+            className="md:hidden p-2 rounded-xl text-navy-600 hover:bg-gray-50 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
@@ -272,17 +248,12 @@ export default function Navbar() {
             transition={{ duration: 0.25, ease: EASE_EXPO }}
           >
             <div className="px-6 py-5 flex flex-col gap-1">
-
-              {/* Expertises group */}
               <button
                 className="flex items-center justify-between w-full py-2.5 text-navy-600 font-medium text-left"
                 onClick={() => setMobileExpanded(mobileExpanded === 'expertises' ? null : 'expertises')}
               >
                 Nos expertises
-                <ChevronDown
-                  size={15}
-                  className={`text-gray-400 transition-transform duration-200 ${mobileExpanded === 'expertises' ? 'rotate-180' : ''}`}
-                />
+                <ChevronDown size={15} className={`text-gray-400 transition-transform duration-200 ${mobileExpanded === 'expertises' ? 'rotate-180' : ''}`} />
               </button>
               <AnimatePresence>
                 {mobileExpanded === 'expertises' && (
@@ -308,16 +279,12 @@ export default function Navbar() {
                 )}
               </AnimatePresence>
 
-              {/* Recrutement group */}
               <button
                 className="flex items-center justify-between w-full py-2.5 text-navy-600 font-medium text-left"
                 onClick={() => setMobileExpanded(mobileExpanded === 'recrutement' ? null : 'recrutement')}
               >
                 Recrutement
-                <ChevronDown
-                  size={15}
-                  className={`text-gray-400 transition-transform duration-200 ${mobileExpanded === 'recrutement' ? 'rotate-180' : ''}`}
-                />
+                <ChevronDown size={15} className={`text-gray-400 transition-transform duration-200 ${mobileExpanded === 'recrutement' ? 'rotate-180' : ''}`} />
               </button>
               <AnimatePresence>
                 {mobileExpanded === 'recrutement' && (
@@ -343,7 +310,6 @@ export default function Navbar() {
                 )}
               </AnimatePresence>
 
-              {/* Simple links */}
               {[
                 { label: 'Publications', href: '/#publications' },
                 { label: 'Contact', href: '/#contact' },
@@ -358,20 +324,22 @@ export default function Navbar() {
                 </a>
               ))}
 
-              <Link
-                to="/portal"
-                className="mt-1 inline-flex items-center justify-center px-5 py-3 rounded-lg border border-navy-600/20 text-navy-600 text-sm font-semibold hover:bg-navy-600 hover:text-white transition-colors"
-                onClick={() => setMenuOpen(false)}
-              >
-                Espace client
-              </Link>
-              <a
-                href="/#contact"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-gold text-navy-600 text-sm font-bold hover:bg-gold-400 transition-colors"
-                onClick={() => setMenuOpen(false)}
-              >
-                Nous contacter
-              </a>
+              <div className="flex flex-col gap-2 pt-3 mt-2 border-t border-gray-100">
+                <Link
+                  to="/portal"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-full border border-navy-600/20 text-navy-600 text-sm font-semibold hover:bg-navy-600 hover:text-white transition-colors"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Espace client
+                </Link>
+                <a
+                  href="/#contact"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-full bg-gold text-navy-600 text-sm font-bold hover:bg-gold-400 transition-colors"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Nous contacter
+                </a>
+              </div>
             </div>
           </motion.div>
         )}

@@ -15,7 +15,12 @@
       "Read(//c/Program Files/Google/Chrome/Application//**)",
       "Bash(C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe *)",
       "Skill(impeccable)",
-      "Bash(node_modules\\\\.bin\\\\tsc --noEmit)"
+      "Bash(node_modules\\\\.bin\\\\tsc --noEmit)",
+      "Bash(python -c ' *)",
+      "Bash(Get-ChildItem \"C:\\\\Users\\\\b.randriantiana\\\\Documents\" -Filter \"*.xlsx\" -Recurse -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object FullName)",
+      "Bash(python *)",
+      "WebFetch(domain:www.orus.eu)"
     ]
   }
 }

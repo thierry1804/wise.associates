@@ -14,7 +14,7 @@ const perks = [
 
 export default function Recrutement() {
   return (
-    <section id="recrutement" className="py-24 bg-navy-600 relative overflow-hidden">
+    <section id="recrutement" className="py-32 bg-navy-600 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <svg className="absolute inset-0 w-full h-full opacity-[0.04]" aria-hidden="true">
           <defs>
@@ -73,14 +73,14 @@ export default function Recrutement() {
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 to="/recrutement"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy-600 font-bold text-sm rounded-lg hover:bg-gold-400 transition-colors duration-200 group"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy-600 font-bold text-sm rounded-full hover:bg-gold-400 transition-colors duration-200 group shadow-lg shadow-gold/20"
               >
                 <Briefcase size={15} />
                 Parcourir les offres
               </Link>
               <Link
                 to="/recrutement/candidature"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/20 text-white font-semibold text-sm rounded-lg hover:bg-white/8 hover:border-white/35 transition-colors duration-200"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/20 text-white font-semibold text-sm rounded-full hover:bg-white/8 hover:border-white/35 transition-colors duration-200"
               >
                 <Send size={14} />
                 Candidature spontanée
@@ -90,7 +90,7 @@ export default function Recrutement() {
 
           {/* Right — job listing */}
           <motion.div
-            className="bg-navy-700 rounded-2xl p-8 border border-white/8"
+            className="bg-navy-700 rounded-3xl p-8 border border-white/8"
             variants={slideRight}
             initial="hidden"
             whileInView="show"
