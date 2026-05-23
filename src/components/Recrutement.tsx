@@ -1,128 +1,148 @@
-import { Briefcase, Send, Star, TrendingUp, Users } from 'lucide-react';
+import { Briefcase, Send, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { EASE_EXPO, fadeUp, slideLeft, slideRight, staggerContainer, VIEWPORT } from '../lib/motion';
+import { getSortedOffers } from '../data/offers';
+
+const featuredOffers = getSortedOffers().slice(0, 3);
 
 const perks = [
-  { icon: TrendingUp, text: 'Projets à forte valeur ajoutée' },
-  { icon: Users, text: 'Équipes expertes et soudées' },
-  { icon: Star, text: "Culture d'excellence" },
+  'Projets à forte valeur ajoutée',
+  'Équipes expertes et soudées',
+  "Culture d'excellence",
 ];
 
 export default function Recrutement() {
   return (
     <section id="recrutement" className="py-24 bg-navy-600 relative overflow-hidden">
-      {/* Background shapes */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-navy-500 opacity-40" />
-        <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-navy-800 opacity-50" />
-        <svg className="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg">
+        <svg className="absolute inset-0 w-full h-full opacity-[0.04]" aria-hidden="true">
           <defs>
-            <pattern id="dots-recruit" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.5" fill="white" />
+            <pattern id="dots-r" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1.5" fill="white" />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#dots-recruit)" />
+          <rect width="100%" height="100%" fill="url(#dots-r)" />
         </svg>
+        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-navy-500 opacity-25" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gold/20" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-          {/* Left text */}
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 mb-6">
-              <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-              <span className="text-gold text-xs font-semibold tracking-widest uppercase">
-                Recrutement
-              </span>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
-              Rejoignez
-              <br />
+          {/* Left */}
+          <motion.div
+            variants={slideLeft}
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT}
+          >
+            <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-4">
+              Recrutement
+            </p>
+
+            <h2
+              className="text-white font-extrabold leading-tight tracking-tight mb-5"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
+            >
+              Rejoignez<br />
               <span className="text-gold">Wise Associates</span>
             </h2>
 
-            <p className="text-white/70 text-lg leading-relaxed mb-8">
+            <p className="text-white/55 text-base leading-relaxed mb-8" style={{ maxWidth: '48ch' }}>
               Évoluez dans un environnement dynamique et stimulant, aux côtés d'experts reconnus,
               sur des missions à fort impact dans le secteur financier.
             </p>
 
-            {/* Perks */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-10">
-              {perks.map(({ icon: Icon, text }) => (
-                <div key={text} className="flex items-center gap-2.5 text-white/80 text-sm">
-                  <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                    <Icon size={15} className="text-gold" />
-                  </div>
-                  {text}
-                </div>
+            <motion.div
+              className="space-y-2.5 mb-10"
+              variants={staggerContainer(0.07, 0.15)}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+            >
+              {perks.map((perk) => (
+                <motion.div key={perk} className="flex items-center gap-3" variants={fadeUp}>
+                  <div className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                  <span className="text-white/70 text-sm">{perk}</span>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
 
-            {/* CTA buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="#recrutement"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-gold text-navy-600 font-bold text-sm hover:bg-gold-400 transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 group"
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/recrutement"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy-600 font-bold text-sm rounded-lg hover:bg-gold-400 transition-colors duration-200 group"
               >
-                <Briefcase size={16} />
+                <Briefcase size={15} />
                 Parcourir les offres
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border-2 border-white/30 text-white font-bold text-sm hover:border-white hover:bg-white/10 transition-all duration-200 group"
+              </Link>
+              <Link
+                to="/recrutement/candidature"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/20 text-white font-semibold text-sm rounded-lg hover:bg-white/8 hover:border-white/35 transition-colors duration-200"
               >
-                <Send size={16} />
+                <Send size={14} />
                 Candidature spontanée
-              </a>
+              </Link>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right — visual card */}
-          <div className="w-full max-w-sm shrink-0">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-8">
-              <div className="text-center mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center mx-auto mb-4">
-                  <Briefcase size={28} className="text-gold" />
-                </div>
-                <div className="text-white font-bold text-xl mb-1">Offres ouvertes</div>
-                <div className="text-white/60 text-sm">Rejoignez nos équipes Paris & MEA</div>
+          {/* Right — job listing */}
+          <motion.div
+            className="bg-navy-700 rounded-2xl p-8 border border-white/8"
+            variants={slideRight}
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT}
+          >
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <div className="text-white font-bold text-lg">Offres ouvertes</div>
+                <div className="text-white/40 text-xs mt-0.5">Paris & MEA</div>
               </div>
+              <div className="w-10 h-10 rounded-lg bg-gold/15 flex items-center justify-center">
+                <Briefcase size={18} className="text-gold" />
+              </div>
+            </div>
 
-              <div className="space-y-3">
-                {[
-                  { role: 'Consultant Risk & Finance', level: 'Senior', location: 'Paris' },
-                  { role: 'Chef de Projet Compliance', level: 'Manager', location: 'Paris' },
-                  { role: 'Data Analyst', level: 'Junior', location: 'Casablanca' },
-                ].map((offer) => (
-                  <div
-                    key={offer.role}
-                    className="bg-white/10 rounded-xl px-4 py-3 flex items-center justify-between group hover:bg-white/20 transition-colors cursor-pointer"
+            <motion.div
+              className="space-y-2"
+              variants={staggerContainer(0.07, 0.2)}
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT}
+            >
+              {featuredOffers.map((offer) => (
+                <motion.div key={offer.id} variants={fadeUp}>
+                  <Link
+                    to={`/recrutement/offres/${offer.id}`}
+                    className="group flex items-center justify-between px-5 py-4 bg-navy-600 rounded-xl hover:bg-navy-500/50 transition-colors duration-200"
                   >
                     <div>
                       <div className="text-white text-sm font-semibold">{offer.role}</div>
-                      <div className="text-white/50 text-xs mt-0.5">
+                      <div className="text-white/40 text-xs mt-0.5">
                         {offer.level} · {offer.location}
                       </div>
                     </div>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      className="text-gold group-hover:translate-x-1 transition-transform"
-                    >
-                      <path
-                        d="M3 8h10M9 4l4 4-4 4"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                ))}
-              </div>
+                    <ArrowRight
+                      size={15}
+                      className="text-white/30 group-hover:text-gold group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
+                    />
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <div className="mt-6 pt-5 border-t border-white/8 text-center">
+              <Link
+                to="/recrutement"
+                className="text-gold text-sm font-semibold hover:text-gold-300 transition-colors"
+              >
+                Voir toutes les offres →
+              </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

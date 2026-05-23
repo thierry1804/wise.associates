@@ -1,8 +1,26 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { getExpertiseBySlug, expertises } from '../data/expertises';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { EASE_EXPO, fadeUp, staggerContainer, VIEWPORT } from '../lib/motion';
+
+const pageVariants = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.35, ease: 'easeOut' } },
+  exit: { opacity: 0, transition: { duration: 0.2, ease: 'easeIn' } },
+};
+
+const heroContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } },
+};
+
+const heroLine = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE_EXPO } },
+};
 
 export default function ExpertisePage() {
   const { slug } = useParams<{ slug: string }>();
@@ -14,7 +32,13 @@ export default function ExpertisePage() {
   const others = expertises.filter((e) => e.slug !== slug);
 
   return (
-    <div className="min-h-screen bg-white">
+    <motion.div
+      className="min-h-screen bg-white"
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
       <Navbar />
 
       {/* Hero */}
@@ -30,39 +54,69 @@ export default function ExpertisePage() {
             </defs>
             <rect width="100%" height="100%" fill="url(#dots-exp)" />
           </svg>
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gold via-gold-400 to-transparent" />
+          <div className="absolute top-0 left-0 w-full h-1 bg-gold" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <Link
-            to="/#expertises"
-            className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-8 transition-colors"
+          <motion.div
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, ease: EASE_EXPO, delay: 0.1 }}
           >
-            <ArrowLeft size={16} />
-            Retour aux expertises
-          </Link>
+            <Link
+              to="/#expertises"
+              className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-8 transition-colors"
+            >
+              <ArrowLeft size={16} />
+              Retour aux expertises
+            </Link>
+          </motion.div>
 
           <div className="flex items-start gap-6">
-            <div className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center shrink-0 mt-1">
+            <motion.div
+              className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center shrink-0 mt-1"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: EASE_EXPO, delay: 0.15 }}
+            >
               <Icon size={30} className="text-gold" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 mb-4">
+            </motion.div>
+
+            <motion.div
+              variants={heroContainer}
+              initial="hidden"
+              animate="show"
+            >
+              <motion.div
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 mb-4"
+                variants={heroLine}
+              >
                 <div className="w-1.5 h-1.5 rounded-full bg-gold" />
                 <span className="text-gold text-xs font-semibold tracking-widest uppercase">
                   Expertise
                 </span>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-4">
+              </motion.div>
+              <motion.h1
+                className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-4"
+                variants={heroLine}
+              >
                 {expertise.title}
-              </h1>
-              <p className="text-white/70 text-xl max-w-2xl leading-relaxed">
+              </motion.h1>
+              <motion.p
+                className="text-white/70 text-xl max-w-2xl leading-relaxed"
+                variants={heroLine}
+              >
                 {expertise.tagline}
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
           </div>
 
-          <div className="flex flex-wrap gap-3 mt-10">
+          <motion.div
+            className="flex flex-wrap gap-3 mt-10"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE_EXPO, delay: 0.55 }}
+          >
             {expertise.tags.map((tag) => (
               <span
                 key={tag}
@@ -71,23 +125,35 @@ export default function ExpertisePage() {
                 {tag}
               </span>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Intro */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl">
+          <motion.div
+            className="max-w-3xl"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.65, ease: EASE_EXPO }}
+          >
             <p className="text-xl text-gray-600 leading-relaxed">{expertise.intro}</p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Services */}
       <section className="py-16 bg-[#F5F6FA]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-12">
+          <motion.div
+            className="mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE_EXPO }}
+          >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-600/8 border border-navy-600/15 mb-4">
               <div className="w-1.5 h-1.5 rounded-full bg-gold" />
               <span className="text-navy-600 text-xs font-semibold tracking-widest uppercase">
@@ -97,13 +163,20 @@ export default function ExpertisePage() {
             <h2 className="text-3xl md:text-4xl font-extrabold text-navy-600 tracking-tight">
               Ce que nous proposons
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            variants={staggerContainer(0.09)}
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT}
+          >
             {expertise.services.map((service) => (
-              <div
+              <motion.div
                 key={service.title}
                 className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                variants={fadeUp}
               >
                 <div className="flex items-start gap-4">
                   <div className="w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center shrink-0 mt-0.5">
@@ -114,16 +187,22 @@ export default function ExpertisePage() {
                     <p className="text-gray-500 text-sm leading-relaxed">{service.description}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Frameworks */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-10">
+          <motion.div
+            className="mb-10"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE_EXPO }}
+          >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-600/8 border border-navy-600/15 mb-4">
               <div className="w-1.5 h-1.5 rounded-full bg-gold" />
               <span className="text-navy-600 text-xs font-semibold tracking-widest uppercase">
@@ -133,45 +212,67 @@ export default function ExpertisePage() {
             <h2 className="text-3xl md:text-4xl font-extrabold text-navy-600 tracking-tight">
               Référentiels maîtrisés
             </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
+          </motion.div>
+          <motion.div
+            className="flex flex-wrap gap-3"
+            variants={staggerContainer(0.05)}
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT}
+          >
             {expertise.frameworks.map((fw) => (
-              <span
+              <motion.span
                 key={fw}
                 className="px-5 py-2.5 rounded-full bg-navy-600/8 border border-navy-600/15 text-navy-600 font-semibold text-sm"
+                variants={fadeUp}
               >
                 {fw}
-              </span>
+              </motion.span>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Other expertises */}
       <section className="py-16 bg-[#F5F6FA]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-navy-600 mb-8">Nos autres expertises</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <motion.h2
+            className="text-2xl font-extrabold text-navy-600 mb-8"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.55, ease: EASE_EXPO }}
+          >
+            Nos autres expertises
+          </motion.h2>
+          <motion.div
+            className="grid grid-cols-1 sm:grid-cols-3 gap-5"
+            variants={staggerContainer(0.08)}
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT}
+          >
             {others.map((other) => {
               const OtherIcon = other.icon;
               return (
-                <Link
-                  key={other.slug}
-                  to={`/expertises/${other.slug}`}
-                  className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-4"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-navy-600/8 flex items-center justify-center shrink-0 group-hover:bg-navy-600 transition-colors">
-                    <OtherIcon size={20} className="text-navy-600 group-hover:text-gold transition-colors" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-navy-600 font-bold text-sm group-hover:text-gold transition-colors">{other.title}</div>
-                    <div className="text-gray-400 text-xs mt-0.5 truncate">{other.tagline}</div>
-                  </div>
-                  <ArrowRight size={16} className="text-gray-300 group-hover:text-gold group-hover:translate-x-1 transition-all shrink-0" />
-                </Link>
+                <motion.div key={other.slug} variants={fadeUp}>
+                  <Link
+                    to={`/expertises/${other.slug}`}
+                    className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-4"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-navy-600/8 flex items-center justify-center shrink-0 group-hover:bg-navy-600 transition-colors">
+                      <OtherIcon size={20} className="text-navy-600 group-hover:text-gold transition-colors" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-navy-600 font-bold text-sm group-hover:text-gold transition-colors">{other.title}</div>
+                      <div className="text-gray-400 text-xs mt-0.5 truncate">{other.tagline}</div>
+                    </div>
+                    <ArrowRight size={16} className="text-gray-300 group-hover:text-gold group-hover:translate-x-1 transition-all shrink-0" />
+                  </Link>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -181,7 +282,13 @@ export default function ExpertisePage() {
           <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-navy-500 opacity-30" />
           <div className="absolute -bottom-10 -left-10 w-60 h-60 rounded-full bg-navy-800 opacity-40" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
+        <motion.div
+          className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT}
+          transition={{ duration: 0.65, ease: EASE_EXPO }}
+        >
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
             {expertise.cta}
           </h2>
@@ -195,10 +302,10 @@ export default function ExpertisePage() {
             Nous contacter
             <ArrowRight size={18} />
           </Link>
-        </div>
+        </motion.div>
       </section>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 }

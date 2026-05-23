@@ -1,0 +1,162 @@
+Build a client portal (espace client) for "Wise Associates", a French 
+management consulting firm specializing in financial services 
+(Risk & Finance, Compliance, Data Management, Digital Transformation).
+
+## BRAND COLORS
+- Primary navy: #1A2B5F
+- Accent gold: #D4A843
+- White: #FFFFFF
+- Light grey background: #F5F6FA
+- Success green: #22C55E
+- Alert red: #EF4444
+
+## TECH STACK
+React + Tailwind CSS. Single page app with sidebar navigation. 
+Use mock/simulated data. No real backend needed. 
+Fully responsive. Smooth transitions between sections.
+
+## LAYOUT
+- Left sidebar (fixed, collapsible on mobile) with nav icons + labels
+- Top bar with user avatar, notifications bell, firm logo
+- Main content area (right)
+- Active section highlighted in sidebar
+
+## SIDEBAR NAVIGATION (6 sections)
+1. 🏠 Tableau de bord
+2. 📄 Mes missions
+3. 💳 Facturation
+4. ⚠️ Incidents & Escalades
+5. 💬 Messagerie
+6. 📊 Devis & Nouvelles missions
+
+---
+
+## SECTION 1 — Tableau de bord
+Summary cards at the top:
+- Missions en cours: 2
+- Prochaine échéance: 15 juin 2025
+- Factures en attente: 1
+- Messages non lus: 3
+
+Recent activity feed below (last 5 actions with date + icon).
+
+---
+
+## SECTION 2 — Mes missions (= Gestion du contrat)
+Table of active and past missions with columns:
+[Réf.] [Intitulé] [Domaine] [Consultant assigné] [Statut] [Actions]
+
+Each row has action buttons:
+- "Voir le détail" → opens a modal with full mission sheet
+- "Télécharger la lettre de mission" → downloads PDF (simulate with alert)
+- "Modifier le périmètre" → opens an edit form with fields:
+  * Domaine d'expertise (dropdown: Risk & Finance / Compliance / Data / Digital)
+  * Budget alloué (€)
+  * Date de fin souhaitée
+  * Commentaire
+
+Mock data: 2 active missions, 3 archived.
+
+---
+
+## SECTION 3 — Facturation & Paiements
+Two tabs: "Factures" and "Justificatifs comptables"
+
+Factures tab — table with columns:
+[N° Facture] [Mission] [Montant HT] [Date émission] [Échéance] [Statut] [Actions]
+
+Statuts: Payée (green badge) / En attente (orange) / En retard (red)
+
+Actions per row:
+- "Télécharger" (PDF icon)
+- "Payer en ligne" (only for pending — opens a mock payment modal)
+
+Payment modal fields:
+- Titulaire, IBAN, BIC
+- "Valider le paiement" button → shows success toast
+
+Justificatifs tab: simple list of downloadable accounting documents 
+(récapitulatifs mensuels, attestations de prestation).
+
+Mock data: 3 invoices (1 paid, 1 pending, 1 late).
+
+---
+
+## SECTION 4 — Incidents & Escalades (= Sinistres)
+Two tabs: "Déclarer" and "Mes dossiers"
+
+Déclarer tab — form with:
+- Mission concernée (dropdown)
+- Type d'incident (dropdown: Retard livrable / Problème qualité / 
+  Désaccord méthodologique / Autre)
+- Description (textarea)
+- Pièces jointes (file input, simulated)
+- Niveau d'urgence (Low / Medium / High — radio buttons)
+- "Soumettre" button → success confirmation card
+
+Mes dossiers tab — list of incidents with:
+[Réf.] [Mission] [Type] [Date] [Statut] [Progression bar]
+
+Statuts: Ouvert / En cours d'analyse / Résolu
+
+Clicking a row opens a timeline panel showing the escalation history 
+(date + action + responsible person).
+
+Mock data: 1 open incident, 1 resolved.
+
+---
+
+## SECTION 5 — Messagerie
+Split layout: left = conversation list, right = chat thread
+
+Conversation list: show 3 mock conversations with advisor name, 
+last message preview, unread badge, timestamp.
+
+Chat thread:
+- Messages bubbles (client right / advisor left)
+- Advisor avatar with name
+- Input field + send button
+- "Appeler le conseiller" button (top right, simulated)
+- Notification preferences toggle (Email / SMS)
+
+Mock advisor: "Sophie Martin — Responsable de compte"
+Include 5–6 mock messages per conversation.
+
+---
+
+## SECTION 6 — Devis & Nouvelles missions (= Devis & souscription)
+Three tabs: "Simulateur", "Comparer", "Souscrire"
+
+Simulateur tab:
+- Dropdown: Domaine d'expertise souhaité
+- Dropdown: Durée estimée (1 mois / 3 mois / 6 mois / 12 mois)
+- Slider: Niveau de séniorité (Junior / Confirmé / Senior / Expert)
+- "Calculer" button → shows estimated budget range card (mock formula)
+
+Comparer tab:
+Comparison table of 3 packages:
+| Critère         | Essentiel | Stratégique | Premium |
+|-----------------|-----------|-------------|---------|
+| Profil          | Junior    | Confirmé    | Senior  |
+| Réunions/mois   | 2         | 4           | Illimité|
+| Reporting       | Mensuel   | Bi-mensuel  | Hebdo   |
+| Support         | Email     | Email+Tel   | Dédié   |
+| Tarif indicatif | Sur devis | Sur devis   | Sur devis|
+
+Highlighted column for "Stratégique" (recommended).
+
+Souscrire tab:
+Multi-step form (3 steps with progress bar):
+Step 1 — Votre besoin: domaine, durée, budget, description
+Step 2 — Vos coordonnées: société, SIRET, contact, email
+Step 3 — Récapitulatif + "Envoyer la demande" button → success screen
+
+---
+
+## GLOBAL UX DETAILS
+- All forms show validation errors inline
+- Success actions show a green toast (top right, auto-dismiss 3s)
+- Empty states show a friendly message + icon when no data
+- Loading skeletons on section change (300ms simulated delay)
+- "Se déconnecter" button at bottom of sidebar
+- Mock user: "Banque Centrale du Maroc — Ahmed Benali"

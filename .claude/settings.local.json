@@ -13,7 +13,9 @@
       "Bash(where chrome *)",
       "Bash(where \"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\")",
       "Read(//c/Program Files/Google/Chrome/Application//**)",
-      "Bash(C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe *)"
+      "Bash(C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe *)",
+      "Skill(impeccable)",
+      "Bash(node_modules\\\\.bin\\\\tsc --noEmit)"
     ]
   }
 }
