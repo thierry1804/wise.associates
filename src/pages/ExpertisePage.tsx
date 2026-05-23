@@ -1,0 +1,204 @@
+import { useParams, Link, Navigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
+import { getExpertiseBySlug, expertises } from '../data/expertises';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+
+export default function ExpertisePage() {
+  const { slug } = useParams<{ slug: string }>();
+  const expertise = getExpertiseBySlug(slug ?? '');
+
+  if (!expertise) return <Navigate to="/" replace />;
+
+  const Icon = expertise.icon;
+  const others = expertises.filter((e) => e.slug !== slug);
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="relative bg-navy-600 pt-32 pb-20 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-navy-500 opacity-30" />
+          <div className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-navy-800 opacity-40" />
+          <svg className="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="dots-exp" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.5" fill="white" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#dots-exp)" />
+          </svg>
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gold via-gold-400 to-transparent" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+          <Link
+            to="/#expertises"
+            className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-8 transition-colors"
+          >
+            <ArrowLeft size={16} />
+            Retour aux expertises
+          </Link>
+
+          <div className="flex items-start gap-6">
+            <div className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center shrink-0 mt-1">
+              <Icon size={30} className="text-gold" />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 mb-4">
+                <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+                <span className="text-gold text-xs font-semibold tracking-widest uppercase">
+                  Expertise
+                </span>
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-4">
+                {expertise.title}
+              </h1>
+              <p className="text-white/70 text-xl max-w-2xl leading-relaxed">
+                {expertise.tagline}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3 mt-10">
+            {expertise.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-sm font-medium"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Intro */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="text-xl text-gray-600 leading-relaxed">{expertise.intro}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-16 bg-[#F5F6FA]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-600/8 border border-navy-600/15 mb-4">
+              <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span className="text-navy-600 text-xs font-semibold tracking-widest uppercase">
+                Nos services
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-navy-600 tracking-tight">
+              Ce que nous proposons
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {expertise.services.map((service) => (
+              <div
+                key={service.title}
+                className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle size={16} className="text-gold" />
+                  </div>
+                  <div>
+                    <h3 className="text-navy-600 font-bold text-lg mb-2">{service.title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{service.description}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Frameworks */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-600/8 border border-navy-600/15 mb-4">
+              <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span className="text-navy-600 text-xs font-semibold tracking-widest uppercase">
+                Cadres & réglementations
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-navy-600 tracking-tight">
+              Référentiels maîtrisés
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {expertise.frameworks.map((fw) => (
+              <span
+                key={fw}
+                className="px-5 py-2.5 rounded-full bg-navy-600/8 border border-navy-600/15 text-navy-600 font-semibold text-sm"
+              >
+                {fw}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Other expertises */}
+      <section className="py-16 bg-[#F5F6FA]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 className="text-2xl font-extrabold text-navy-600 mb-8">Nos autres expertises</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {others.map((other) => {
+              const OtherIcon = other.icon;
+              return (
+                <Link
+                  key={other.slug}
+                  to={`/expertises/${other.slug}`}
+                  className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-4"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-navy-600/8 flex items-center justify-center shrink-0 group-hover:bg-navy-600 transition-colors">
+                    <OtherIcon size={20} className="text-navy-600 group-hover:text-gold transition-colors" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-navy-600 font-bold text-sm group-hover:text-gold transition-colors">{other.title}</div>
+                    <div className="text-gray-400 text-xs mt-0.5 truncate">{other.tagline}</div>
+                  </div>
+                  <ArrowRight size={16} className="text-gray-300 group-hover:text-gold group-hover:translate-x-1 transition-all shrink-0" />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-navy-600 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-navy-500 opacity-30" />
+          <div className="absolute -bottom-10 -left-10 w-60 h-60 rounded-full bg-navy-800 opacity-40" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
+            {expertise.cta}
+          </h2>
+          <p className="text-white/60 text-lg mb-8 max-w-xl mx-auto">
+            Nos experts sont disponibles pour étudier votre situation et vous proposer un accompagnement sur mesure.
+          </p>
+          <Link
+            to="/#contact"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold text-navy-600 font-bold text-base hover:bg-gold-400 transition-all hover:shadow-xl hover:-translate-y-0.5"
+          >
+            Nous contacter
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

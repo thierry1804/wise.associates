@@ -1,0 +1,52 @@
+Build a modern French consulting firm website for "Wise Associates" 
+(cabinet de conseil en management, Paris) inspired by the layout and UX 
+of orus.eu, but using the Wise Associates brand colors.
+## BRAND COLORS (keep exactly)
+- Primary dark navy: #1A2B5F (or close equivalent from current site)
+- Accent gold/orange: #D4A843
+- White: #FFFFFF
+- Light grey background: #F5F6FA
+## DESIGN STYLE (inspired by orus.eu)
+- Clean, minimal, lots of whitespace
+- Large bold hero headline (2–3 lines max), subtext, 2 CTA buttons
+- Smooth sections with subtle background alternation (white / light grey)
+- Rounded cards with icons/illustrations for services
+- Sticky top navbar with logo left, nav links center, CTA button right
+- Footer with 4-column link grid + contact info
+## CONTENT (from wise-associates.fr)
+**Company:** Wise Associates — cabinet de conseil en management, Paris. 
+Expertise in financial services: Risk & Finance, Compliance, Data 
+Management, Digital Transformation. Active in France and Middle East Africa.
+**Navbar:** Logo | Nos expertises | Recrutement | Publications | Contact 
+| [Nous contacter] (CTA button)
+**Hero section:**
+- Headline: "L'expertise financière au service de votre transformation"
+- Subtext: "Wise Associates accompagne les institutions financières dans 
+  leurs projets de transformation réglementaire, technologique et stratégique."
+- CTA 1: "Nos expertises" (primary)
+- CTA 2: "Nous contacter" (secondary outline)
+**Features section** (4 icon cards, like orus.eu's 4-pillar section):
+1. 🏦 Risks & Finance — Accompagnement réglementaire et gestion des risques
+2. ⚖️ Compliance — Mise en conformité et exigences normatives
+3. 📊 Data Management — Gouvernance et valorisation des données
+4. 💡 Digital Transformation — Projets de transformation technologique
+**About section** (alternating image+text layout):
+- "Une expertise reconnue dans la finance" — description of the firm, 
+  Paris-based, France + MEA presence, 66 Av. Champs-Élysées
+**Publications section** (3-column card grid):
+- CRR2 – Focus Risque de Contrepartie SA-SSR
+- Risque de Liquidité – NSFR 2021
+- La mobilisation de la recherche économique contre le changement climatique
+- CTA: "Voir toutes nos publications"
+**Recruitment section** (CTA band with dark background):
+- "Rejoignez Wise Associates" — "Évoluez dans un environnement dynamique"
+- 2 buttons: "Parcourir les offres" + "Candidature spontanée"
+**Contact section** (3-column cards like orus.eu):
+- 📧 Email: contact@wise-associates.fr
+- 📞 Téléphone: 01 84 20 79 58
+- 📍 Adresse: 66 Avenue des Champs-Élysées, 75008 Paris
+**Footer:** 4 columns — À propos | Nos expertises | Recrutement | Contact
+## TECH STACK
+React + Tailwind CSS. Single page, fully responsive (mobile-first). 
+Smooth scroll between sections. No images needed — use clean SVG icons 
+or emoji placeholders.
